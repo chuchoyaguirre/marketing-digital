@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NATURO — Pureza en cada gota</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&family=Fraunces:ital,wght@0,300;0,600;1,300;1,600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --verde-deep: #1a3a2a;
+    --verde-mid: #2d5c3f;
+    --verde-fresh: #4a8c5c;
+    --verde-light: #7bbd8a;
+    --naranja-vivo: #e8722a;
+    --naranja-suave: #f4a44e;
+    --amarillo-sol: #f2c94c;
+    --crema: #fdf6ec;
+    --crema-dark: #f5e8d0;
+    --blanco: #ffffff;
+    --texto-dark: #1a2416;
+    --texto-mid: #3d5c45;
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-serif: 'Playfair Display', Georgia, serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--crema);
+    color: var(--texto-dark);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--naranja-vivo);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9999;
+    transition: transform 0.15s ease;
+    mix-blend-mode: multiply;
+  }
+  .cursor-follower {
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--verde-fresh);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9998;
+    transition: transform 0.4s ease, width 0.3s, height 0.3s;
+    mix-blend-mode: multiply;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.5rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: background 0.4s, padding 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(253,246,236,0.95);
+    backdrop-filter: blur(12px);
+    padding: 1rem 4rem;
+    box-shadow: 0 1px 0 rgba(26,58,42,0.08);
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--verde-deep);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  .nav-logo span { color: var(--naranja-vivo); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--verde-mid);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -4px; left: 0; right: 0;
+    height: 1.5px; background: var(--naranja-vivo);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-cta {
+    background: var(--verde-deep);
+    color: var(--crema) !important;
+    padding: 0.65rem 1.5rem;
+    border-radius: 100px;
+    transition: background 0.3s, transform 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--naranja-vivo) !important; transform: scale(1.04) !important; }
+  .nav-cta::after { display: none !important; }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 26px; height: 2px; background: var(--verde-deep); transition: 0.3s; border-radius: 2px; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--verde-deep);
+    position: relative;
+    display: flex; align-items: center;
+    overflow: hidden;
+    padding: 0 4rem;
+  }
+  .hero-bg-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.18;
+  }
+  .blob1 { width: 600px; height: 600px; background: var(--verde-fresh); top: -100px; right: -100px; }
+  .blob2 { width: 400px; height: 400px; background: var(--naranja-vivo); bottom: -80px; left: 200px; }
+  .blob3 { width: 300px; height: 300px; background: var(--amarillo-sol); top: 50%; right: 30%; }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 700px;
+    animation: fadeUp 1s ease both;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: var(--naranja-suave);
+    padding: 0.45rem 1.1rem;
+    border-radius: 100px;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 2rem;
+    animation: fadeUp 1s 0.1s ease both;
+  }
+  .hero-badge::before { content: '●'; font-size: 0.5rem; color: var(--verde-light); }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 7vw, 6.5rem);
+    font-weight: 300;
+    color: var(--crema);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 1s 0.2s ease both;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--naranja-suave);
+  }
+  .hero-title .line2 { display: block; padding-left: 3rem; }
+  .hero-title .line3 { display: block; padding-left: 6rem; color: var(--verde-light); }
+  .hero-subtitle {
+    font-size: 1.1rem;
+    color: rgba(253,246,236,0.6);
+    line-height: 1.7;
+    max-width: 480px;
+    margin-bottom: 3rem;
+    font-weight: 300;
+    animation: fadeUp 1s 0.3s ease both;
+  }
+  .hero-actions {
+    display: flex; align-items: center; gap: 1.5rem;
+    animation: fadeUp 1s 0.4s ease both;
+  }
+  .btn-primary {
+    background: var(--naranja-vivo);
+    color: var(--crema);
+    padding: 1rem 2.2rem;
+    border-radius: 100px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    border: none; cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 12px 32px rgba(232,114,42,0.4); }
+  .btn-ghost {
+    color: rgba(253,246,236,0.75);
+    font-size: 0.95rem;
+    font-weight: 400;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--crema); }
+  .btn-ghost .arrow { transition: transform 0.2s; }
+  .btn-ghost:hover .arrow { transform: translateX(4px); }
+
+  .hero-visual {
+    position: absolute; right: 4rem; top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    animation: floatHero 3s ease-in-out infinite, fadeUp 1.2s 0.3s ease both;
+  }
+  .hero-circle {
+    width: 480px; height: 480px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #5dba72, #1a3a2a);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-circle::before {
+    content: '';
+    position: absolute;
+    width: 120%; height: 120%;
+    background: radial-gradient(ellipse at 70% 20%, rgba(232,114,42,0.3), transparent 60%);
+  }
+  .fruit-emoji {
+    font-size: 9rem;
+    position: relative; z-index: 1;
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.3));
+    animation: pulse 2s ease-in-out infinite;
+  }
+  .hero-stats {
+    position: absolute; bottom: 3rem; left: 4rem; right: 4rem;
+    display: flex; gap: 3rem;
+    z-index: 2;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 2rem;
+    animation: fadeUp 1s 0.6s ease both;
+  }
+  .stat { display: flex; flex-direction: column; gap: 0.3rem; }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: var(--crema);
+    letter-spacing: -0.03em;
+  }
+  .stat-num span { color: var(--naranja-suave); }
+  .stat-label { font-size: 0.78rem; color: rgba(253,246,236,0.45); letter-spacing: 0.1em; text-transform: uppercase; }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    background: var(--naranja-vivo);
+    padding: 1rem 0;
+    overflow: hidden;
+  }
+  .marquee-track {
+    display: flex; gap: 3rem;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-item {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--crema);
+    letter-spacing: 0.05em;
+    display: flex; align-items: center; gap: 1rem;
+    flex-shrink: 0;
+  }
+  .marquee-item .dot { width: 6px; height: 6px; background: rgba(255,255,255,0.5); border-radius: 50%; }
+
+  /* ABOUT */
+  .section { padding: 7rem 4rem; }
+  .section-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--naranja-vivo);
+    font-weight: 500;
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .section-label::before { content: ''; width: 30px; height: 1.5px; background: var(--naranja-vivo); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+  .about-heading {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 4vw, 3.8rem);
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--verde-deep);
+    margin-bottom: 1.8rem;
+  }
+  .about-heading em { font-style: italic; color: var(--naranja-vivo); }
+  .about-text {
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: var(--texto-mid);
+    font-weight: 300;
+    margin-bottom: 2rem;
+  }
+  .values-list {
+    display: flex; flex-direction: column; gap: 1rem;
+    list-style: none;
+  }
+  .values-list li {
+    display: flex; align-items: flex-start; gap: 1rem;
+    font-size: 0.95rem;
+    color: var(--texto-mid);
+    line-height: 1.6;
+  }
+  .values-list li::before {
+    content: '→';
+    color: var(--naranja-vivo);
+    font-size: 1rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .about-visual {
+    position: relative;
+    height: 560px;
+  }
+  .about-card-main {
+    position: absolute;
+    width: 340px; height: 420px;
+    background: var(--verde-mid);
+    border-radius: 200px 200px 0 200px;
+    top: 0; left: 0;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-card-main .big-fruit { font-size: 7rem; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3)); }
+  .about-card-float {
+    position: absolute;
+    background: var(--crema-dark);
+    border-radius: 24px;
+    padding: 1.5rem;
+    box-shadow: 0 20px 60px rgba(26,58,42,0.12);
+  }
+  .float1 { right: 0; top: 40px; width: 200px; }
+  .float2 { right: 30px; bottom: 20px; width: 220px; }
+  .float-title { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--texto-mid); margin-bottom: 0.6rem; font-weight: 500; }
+  .float-value { font-family: var(--font-display); font-size: 2rem; font-weight: 600; color: var(--verde-deep); letter-spacing: -0.03em; }
+  .float-sub { font-size: 0.82rem; color: var(--texto-mid); margin-top: 0.2rem; }
+
+  /* PRODUCTS */
+  .products-section { background: var(--verde-deep); padding: 7rem 4rem; }
+  .products-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 4rem;
+  }
+  .products-heading {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 4vw, 3.5rem);
+    font-weight: 300;
+    color: var(--crema);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+  .products-heading em { font-style: italic; color: var(--naranja-suave); }
+  .products-heading .s-label { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--verde-light); margin-bottom: 1rem; display: block; font-weight: 500; font-family: var(--font-body); font-style: normal; }
+  .view-all-btn {
+    background: transparent;
+    border: 1px solid rgba(253,246,236,0.2);
+    color: var(--crema);
+    padding: 0.75rem 1.8rem;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: var(--font-body);
+  }
+  .view-all-btn:hover { background: var(--naranja-vivo); border-color: var(--naranja-vivo); }
+
+  .products-tabs {
+    display: flex; gap: 0.5rem;
+    margin-bottom: 3rem;
+  }
+  .tab-btn {
+    padding: 0.6rem 1.4rem;
+    border-radius: 100px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: transparent;
+    color: rgba(253,246,236,0.55);
+    font-size: 0.85rem;
+    cursor: pointer;
+    font-family: var(--font-body);
+    transition: all 0.3s;
+    letter-spacing: 0.03em;
+  }
+  .tab-btn.active, .tab-btn:hover {
+    background: var(--naranja-vivo);
+    border-color: var(--naranja-vivo);
+    color: var(--crema);
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+  .product-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s, background 0.3s;
+    cursor: pointer;
+  }
+  .product-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(232,114,42,0.4);
+    background: rgba(255,255,255,0.08);
+  }
+  .product-img {
+    height: 200px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .product-img::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 60%, rgba(255,255,255,0.06), transparent);
+  }
+  .product-body { padding: 1.5rem; }
+  .product-tag {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--naranja-suave);
+    font-weight: 500;
+    margin-bottom: 0.6rem;
+  }
+  .product-name {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--crema);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+  .product-desc { font-size: 0.88rem; color: rgba(253,246,236,0.5); line-height: 1.6; margin-bottom: 1.2rem; }
+  .product-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .product-price {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--crema);
+    letter-spacing: -0.02em;
+  }
+  .product-price .currency { font-size: 0.85rem; color: rgba(253,246,236,0.5); font-family: var(--font-body); font-weight: 400; }
+  .add-btn {
+    width: 38px; height: 38px;
+    background: var(--naranja-vivo);
+    border: none; border-radius: 50%;
+    color: white; font-size: 1.3rem;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .add-btn:hover { transform: scale(1.1); box-shadow: 0 6px 20px rgba(232,114,42,0.5); }
+
+  /* PROCESS */
+  .process-section { padding: 7rem 4rem; background: var(--crema); }
+  .process-heading {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 4vw, 3.5rem);
+    font-weight: 300;
+    color: var(--verde-deep);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+  .process-heading em { font-style: italic; color: var(--naranja-vivo); }
+  .process-sub {
+    text-align: center;
+    color: var(--texto-mid);
+    font-size: 1rem;
+    font-weight: 300;
+    max-width: 500px;
+    margin: 0 auto 5rem;
+    line-height: 1.7;
+  }
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 48px; left: 12%; right: 12%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--verde-light), var(--naranja-suave), var(--verde-light), transparent);
+  }
+  .step {
+    padding: 0 2rem;
+    display: flex; flex-direction: column; align-items: center;
+    text-align: center;
+  }
+  .step-icon {
+    width: 96px; height: 96px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    position: relative; z-index: 1;
+    transition: transform 0.3s;
+  }
+  .step-icon:hover { transform: scale(1.1); }
+  .step:nth-child(1) .step-icon { background: var(--crema-dark); }
+  .step:nth-child(2) .step-icon { background: #e8f5ec; }
+  .step:nth-child(3) .step-icon { background: #fff4e0; }
+  .step:nth-child(4) .step-icon { background: #fce8de; }
+  .step-num {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--naranja-vivo);
+    letter-spacing: 0.15em;
+    margin-bottom: 0.8rem;
+  }
+  .step-title {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--verde-deep);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.7rem;
+  }
+  .step-text { font-size: 0.88rem; color: var(--texto-mid); line-height: 1.7; font-weight: 300; }
+
+  /* TESTIMONIALS */
+  .testimonials-section { padding: 7rem 4rem; background: var(--crema-dark); overflow: hidden; }
+  .testimonials-heading {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 3.5vw, 3rem);
+    font-weight: 300;
+    color: var(--verde-deep);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 3.5rem;
+  }
+  .testimonials-heading em { font-style: italic; color: var(--naranja-vivo); }
+  .testimonials-track {
+    display: flex; gap: 1.5rem;
+    overflow-x: auto;
+    padding-bottom: 1rem;
+    scrollbar-width: none;
+  }
+  .testimonials-track::-webkit-scrollbar { display: none; }
+  .testi-card {
+    flex-shrink: 0;
+    width: 340px;
+    background: var(--blanco);
+    border-radius: 24px;
+    padding: 2rem;
+    transition: transform 0.3s;
+  }
+  .testi-card:hover { transform: translateY(-4px); }
+  .testi-stars { color: var(--amarillo-sol); font-size: 1rem; margin-bottom: 1rem; letter-spacing: 2px; }
+  .testi-quote {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--verde-deep);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+  }
+  .testi-author { display: flex; align-items: center; gap: 0.75rem; }
+  .testi-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    background: var(--crema-dark);
+  }
+  .testi-name { font-weight: 500; font-size: 0.92rem; color: var(--verde-deep); }
+  .testi-role { font-size: 0.78rem; color: var(--texto-mid); }
+
+  /* CTA SECTION */
+  .cta-section {
+    background: var(--verde-deep);
+    padding: 8rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(74,140,92,0.3), transparent 60%),
+                radial-gradient(ellipse at 80% 100%, rgba(232,114,42,0.2), transparent 50%);
+  }
+  .cta-content { position: relative; z-index: 1; }
+  .cta-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 5vw, 5rem);
+    font-weight: 300;
+    color: var(--crema);
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+  }
+  .cta-title em { font-style: italic; color: var(--naranja-suave); }
+  .cta-text {
+    font-size: 1.05rem;
+    color: rgba(253,246,236,0.55);
+    max-width: 500px;
+    margin: 0 auto 3rem;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+  .cta-form {
+    display: flex; gap: 0.8rem;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  .cta-input {
+    flex: 1;
+    padding: 1rem 1.5rem;
+    border-radius: 100px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.08);
+    color: var(--crema);
+    font-size: 0.95rem;
+    font-family: var(--font-body);
+    outline: none;
+    transition: border-color 0.3s;
+  }
+  .cta-input::placeholder { color: rgba(253,246,236,0.35); }
+  .cta-input:focus { border-color: var(--naranja-vivo); }
+  .cta-submit {
+    padding: 1rem 2rem;
+    background: var(--naranja-vivo);
+    border: none;
+    border-radius: 100px;
+    color: white;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: var(--font-body);
+    transition: transform 0.2s, box-shadow 0.2s;
+    white-space: nowrap;
+  }
+  .cta-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,114,42,0.4); }
+
+  /* FOOTER */
+  footer {
+    background: #111e15;
+    color: rgba(253,246,236,0.55);
+    padding: 5rem 4rem 2.5rem;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 4rem;
+    margin-bottom: 4rem;
+  }
+  .footer-brand { }
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--crema);
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .footer-logo span { color: var(--naranja-vivo); }
+  .footer-tagline { font-size: 0.9rem; line-height: 1.7; max-width: 260px; font-weight: 300; }
+  .footer-socials { display: flex; gap: 0.8rem; margin-top: 1.5rem; }
+  .social-link {
+    width: 38px; height: 38px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(253,246,236,0.5);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: all 0.3s;
+  }
+  .social-link:hover { background: var(--naranja-vivo); border-color: var(--naranja-vivo); color: white; }
+  .footer-col-title {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--crema);
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
+  .footer-links a {
+    font-size: 0.9rem;
+    color: rgba(253,246,236,0.45);
+    text-decoration: none;
+    transition: color 0.2s;
+    font-weight: 300;
+  }
+  .footer-links a:hover { color: var(--naranja-suave); }
+  .footer-bottom {
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.8rem;
+    color: rgba(253,246,236,0.25);
+  }
+  .footer-bottom a { color: rgba(253,246,236,0.35); text-decoration: none; }
+  .footer-bottom a:hover { color: var(--naranja-suave); }
+
+  /* CERTIFICATIONS */
+  .certs-section {
+    background: var(--crema);
+    padding: 4rem 4rem;
+    border-top: 1px solid var(--crema-dark);
+  }
+  .certs-label {
+    text-align: center;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(26,58,42,0.35);
+    margin-bottom: 2.5rem;
+    font-weight: 500;
+  }
+  .certs-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4rem;
+    flex-wrap: wrap;
+  }
+  .cert-item {
+    display: flex; align-items: center; gap: 0.7rem;
+    font-size: 0.9rem;
+    color: rgba(26,58,42,0.5);
+    font-weight: 400;
+    transition: color 0.2s;
+  }
+  .cert-item:hover { color: var(--verde-mid); }
+  .cert-icon { font-size: 1.5rem; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes floatHero {
+    0%, 100% { transform: translateY(-50%) translateY(0px); }
+    50% { transform: translateY(-50%) translateY(-16px); }
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes reveal {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    transform: translateY(40px);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* MOBILE MENU */
+  .mobile-menu {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: var(--verde-deep);
+    z-index: 90;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 2rem;
+    transform: translateX(-100%);
+    transition: transform 0.4s ease;
+  }
+  .mobile-menu.open { transform: translateX(0); }
+  .mobile-menu a {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    font-weight: 300;
+    color: var(--crema);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .mobile-menu a:hover { color: var(--naranja-suave); }
+
+  /* RESPONSIVE */
+  @media (max-width: 1100px) {
+    .hero-visual { display: none; }
+    .hero-content { max-width: 100%; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .about-visual { height: 300px; }
+    .about-card-main { width: 250px; height: 300px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+    .footer-brand { grid-column: 1 / -1; }
+  }
+  @media (max-width: 768px) {
+    nav { padding: 1.25rem 1.5rem; }
+    nav.scrolled { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .nav-cta-desktop { display: none; }
+    .hamburger { display: flex; }
+    .hero { padding: 6rem 1.5rem 2rem; min-height: auto; }
+    .section { padding: 5rem 1.5rem; }
+    .products-section { padding: 5rem 1.5rem; }
+    .process-section { padding: 5rem 1.5rem; }
+    .testimonials-section { padding: 5rem 1.5rem; }
+    .cta-section { padding: 5rem 1.5rem; }
+    footer { padding: 4rem 1.5rem 2rem; }
+    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+    .process-steps { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+    .process-steps::before { display: none; }
+    .products-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .cta-form { flex-direction: column; }
+    .certs-row { gap: 2rem; }
+    .certs-section { padding: 3rem 1.5rem; }
+    .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+  @media (max-width: 480px) {
+    .hero-title { font-size: 3rem; }
+    .hero-title .line2 { padding-left: 1rem; }
+    .hero-title .line3 { padding-left: 2rem; }
+    .process-steps { grid-template-columns: 1fr; }
+    .products-tabs { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#nosotros" onclick="closeMobile()">Nosotros</a>
+  <a href="#productos" onclick="closeMobile()">Productos</a>
+  <a href="#proceso" onclick="closeMobile()">Proceso</a>
+  <a href="#testimonios" onclick="closeMobile()">Testimonios</a>
+  <a href="#contacto" class="btn-primary" onclick="closeMobile()">Pedir ahora</a>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">NATUR<span>O</span></a>
+  <ul class="nav-links">
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#productos">Productos</a></li>
+    <li><a href="#proceso">Proceso</a></li>
+    <li><a href="#testimonios">Testimonios</a></li>
+    <li><a href="#contacto" class="nav-cta">Pedir ahora</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-bg-blob blob1"></div>
+  <div class="hero-bg-blob blob2"></div>
+  <div class="hero-bg-blob blob3"></div>
+  <div class="hero-content">
+    <div class="hero-badge">100% Natural · Sin Conservantes</div>
+    <h1 class="hero-title">
+      Pureza<br>
+      <span class="line2"><em>en cada</em></span>
+      <span class="line3">gota.</span>
+    </h1>
+    <p class="hero-subtitle">Frutas frescas del campo colombiano, transformadas en jugos y picadas que nutren, refrescan y enamoran. Sin artificios, sin mentiras.</p>
+    <div class="hero-actions">
+      <a href="#productos" class="btn-primary">Explorar productos <span>→</span></a>
+      <a href="#proceso" class="btn-ghost">Ver cómo lo hacemos <span class="arrow">→</span></a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-circle">
+      <div class="fruit-emoji">🍊</div>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">50<span>+</span></div>
+      <div class="stat-label">Variedades de fruta</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">12<span>K</span></div>
+      <div class="stat-label">Clientes satisfechos</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">0<span>%</span></div>
+      <div class="stat-label">Conservantes añadidos</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">8<span> años</span></div>
+      <div class="stat-label">En el mercado</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marqueeTrack">
+    <div class="marquee-item">🍓 Fresas del Oriente</div><div class="marquee-item"><span class="dot"></span></div>
+    <div class="marquee-item">🥭 Mangos del Caribe</div><div class="marquee-item"><span class="dot"></span></div>
+    <div class="marquee-item">🍍 Piñas de Santander</div><div class="marquee-item"><span class="dot"></span></div>
+    <div class="marquee-item">🥑 Aguacates del Eje</div><div class="marquee-item"><span class="dot"></span></div>
+    <div class="marquee-item">🍋 Limones del Valle</div><div class="marquee-item"><span class="dot"></span></div>
+    <div class="marquee-item">🍊 Naranjas de Antioquia</div><div class="marquee-item"><span class="dot"></span></div>
+    <div class="marquee-item">🫐 Mora de Castilla</div><div class="marquee-item"><span class="dot"></span></div>
+    <div class="marquee-item">🍓 Fresas del Oriente</div><div class="marquee-item"><span class="dot"></span></div>
+    <div class="marquee-item">🥭 Mangos del Caribe</div><div class="marquee-item"><span class="dot"></span></div>
+    <div class="marquee-item">🍍 Piñas de Santander</div><div class="marquee-item"><span class="dot"></span></div>
+    <div class="marquee-item">🥑 Aguacates del Eje</div><div class="marquee-item"><span class="dot"></span></div>
+    <div class="marquee-item">🍋 Limones del Valle</div><div class="marquee-item"><span class="dot"></span></div>
+    <div class="marquee-item">🍊 Naranjas de Antioquia</div><div class="marquee-item"><span class="dot"></span></div>
+    <div class="marquee-item">🫐 Mora de Castilla</div><div class="marquee-item"><span class="dot"></span></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="section" id="nosotros">
+  <div class="about-grid">
+    <div class="reveal">
+      <div class="section-label">Nuestra historia</div>
+      <h2 class="about-heading">Del campo <em>directamente</em> a tu mesa</h2>
+      <p class="about-text">Naturo nació en 2016 con una idea sencilla: que disfrutar fruta fresca no debería ser un privilegio. Trabajamos directamente con más de 80 familias agricultoras de 12 regiones colombianas, garantizando frescura, trazabilidad y un comercio justo que transforma vidas.</p>
+      <p class="about-text">Nuestras picadas y jugos llegan a tu puerta en menos de 24 horas después de la cosecha, preservando cada vitamina, cada sabor, cada historia detrás de cada fruta.</p>
+      <ul class="values-list">
+        <li>Trazabilidad completa: conoce la finca de cada fruta</li>
+        <li>Cadena de frío ininterrumpida desde la cosecha</li>
+        <li>Certificación orgánica y comercio justo verificado</li>
+        <li>Empaques 100% biodegradables y compostables</li>
+      </ul>
+    </div>
+    <div class="about-visual reveal" style="transition-delay: 0.2s">
+      <div class="about-card-main">
+        <div class="big-fruit">🌿</div>
+      </div>
+      <div class="about-card-float float1">
+        <div class="float-title">Agricultores aliados</div>
+        <div class="float-value">80+</div>
+        <div class="float-sub">familias en 12 regiones</div>
+      </div>
+      <div class="about-card-float float2">
+        <div class="float-title">Del campo a tu puerta</div>
+        <div class="float-value">24h</div>
+        <div class="float-sub">máximo desde la cosecha</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="productos">
+  <div class="products-header">
+    <div>
+      <h2 class="products-heading">
+        <span class="s-label">Nuestros productos</span>
+        Lo mejor de la<br><em>naturaleza.</em>
+      </h2>
+    </div>
+    <button class="view-all-btn">Ver catálogo completo →</button>
+  </div>
+  <div class="products-tabs">
+    <button class="tab-btn active" onclick="filterProducts('todos', this)">Todos</button>
+    <button class="tab-btn" onclick="filterProducts('jugos', this)">Jugos naturales</button>
+    <button class="tab-btn" onclick="filterProducts('picadas', this)">Picadas de fruta</button>
+    <button class="tab-btn" onclick="filterProducts('combos', this)">Combos</button>
+    <button class="tab-btn" onclick="filterProducts('institucional', this)">Institucional</button>
+  </div>
+  <div class="products-grid" id="productsGrid">
+    <!-- injected by JS -->
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-section" id="proceso">
+  <div class="section-label" style="justify-content:center">Nuestro proceso</div>
+  <h2 class="process-heading">De la tierra<br><em>a tus manos</em></h2>
+  <p class="process-sub">Un proceso riguroso y amoroso que garantiza la máxima calidad en cada producto que llega a ti.</p>
+  <div class="process-steps">
+    <div class="step reveal">
+      <div class="step-icon">🌱</div>
+      <div class="step-num">01</div>
+      <div class="step-title">Cosecha selectiva</div>
+      <p class="step-text">Seleccionamos cada fruta en su punto óptimo de madurez, directamente con nuestros agricultores aliados.</p>
+    </div>
+    <div class="step reveal" style="transition-delay:0.15s">
+      <div class="step-icon">🔬</div>
+      <div class="step-num">02</div>
+      <div class="step-title">Control de calidad</div>
+      <p class="step-text">Análisis sensorial y microbiológico en nuestro laboratorio propio. Solo lo mejor pasa al siguiente paso.</p>
+    </div>
+    <div class="step reveal" style="transition-delay:0.3s">
+      <div class="step-icon">⚡</div>
+      <div class="step-num">03</div>
+      <div class="step-title">Procesado fresco</div>
+      <p class="step-text">Cortado, exprimido o triturado en frío, sin pasteurización agresiva que destruya nutrientes.</p>
+    </div>
+    <div class="step reveal" style="transition-delay:0.45s">
+      <div class="step-icon">🚚</div>
+      <div class="step-num">04</div>
+      <div class="step-title">Entrega express</div>
+      <p class="step-text">Cadena de frío garantizada. Desde nuestra planta hasta tu puerta en menos de 24 horas.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section" id="testimonios">
+  <div class="section-label">Lo que dicen</div>
+  <h2 class="testimonials-heading">Familias que nos<br><em>eligen cada día</em></h2>
+  <div class="testimonials-track" id="testiTrack">
+    <!-- injected by JS -->
+  </div>
+</section>
+
+<!-- CERTS -->
+<div class="certs-section reveal">
+  <div class="certs-label">Certificaciones y reconocimientos</div>
+  <div class="certs-row">
+    <div class="cert-item"><span class="cert-icon">🌿</span> Orgánico certificado</div>
+    <div class="cert-item"><span class="cert-icon">♻️</span> Empaques compostables</div>
+    <div class="cert-item"><span class="cert-icon">🤝</span> Comercio justo</div>
+    <div class="cert-item"><span class="cert-icon">🏆</span> INVIMA aprobado</div>
+    <div class="cert-item"><span class="cert-icon">🌎</span> Huella de carbono neutra</div>
+    <div class="cert-item"><span class="cert-icon">✅</span> ISO 22000:2018</div>
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="cta-section" id="contacto">
+  <div class="cta-bg"></div>
+  <div class="cta-content reveal">
+    <div class="section-label" style="justify-content:center; color:var(--naranja-suave)">¿Listo para empezar?</div>
+    <h2 class="cta-title">Recibe fruta fresca<br><em>en casa o tu negocio</em></h2>
+    <p class="cta-text">Suscríbete y recibe tu primera caja con 20% de descuento. Sin compromisos, cancela cuando quieras.</p>
+    <div class="cta-form">
+      <input type="email" class="cta-input" placeholder="tu@correo.com">
+      <button class="cta-submit" onclick="handleSubscribe()">Quiero mi descuento →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="footer-logo">NATUR<span>O</span></span>
+      <p class="footer-tagline">Pureza en cada gota. Comercializamos y distribuimos lo mejor de la naturaleza colombiana, directo del campo a tu mesa.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-link">ig</a>
+        <a href="#" class="social-link">fb</a>
+        <a href="#" class="social-link">wa</a>
+        <a href="#" class="social-link">yt</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Productos</div>
+      <ul class="footer-links">
+        <li><a href="#">Jugos naturales</a></li>
+        <li><a href="#">Picadas de fruta</a></li>
+        <li><a href="#">Combos familiares</a></li>
+        <li><a href="#">Plan semanal</a></li>
+        <li><a href="#">Pedidos institucionales</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Empresa</div>
+      <ul class="footer-links">
+        <li><a href="#">Nuestra historia</a></li>
+        <li><a href="#">Agricultores aliados</a></li>
+        <li><a href="#">Sostenibilidad</a></li>
+        <li><a href="#">Blog y recetas</a></li>
+        <li><a href="#">Trabaja con nosotros</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contacto</div>
+      <ul class="footer-links">
+        <li><a href="tel:+573001234567">+57 300 123 4567</a></li>
+        <li><a href="mailto:hola@naturo.co">hola@naturo.co</a></li>
+        <li><a href="#">Medellín, Antioquia</a></li>
+        <li><a href="#">Lun–Sáb, 6am–6pm</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Naturo S.A.S. Todos los derechos reservados.</span>
+    <span><a href="#">Privacidad</a> · <a href="#">Términos</a> · <a href="#">Cookies</a></span>
+  </div>
+</footer>
+
+<script>
+// CURSOR
+const cursor = document.getElementById('cursor');
+const follower = document.getElementById('cursorFollower');
+let mx = 0, my = 0, fx = 0, fy = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.transform = `translate(${mx - 6}px, ${my - 6}px)`;
+});
+function animateCursor() {
+  fx += (mx - fx) * 0.12;
+  fy += (my - fy) * 0.12;
+  follower.style.transform = `translate(${fx - 18}px, ${fy - 18}px)`;
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+document.querySelectorAll('a, button, .product-card, .step-icon').forEach(el => {
+  el.addEventListener('mouseenter', () => { follower.style.width = '56px'; follower.style.height = '56px'; follower.style.borderColor = 'var(--naranja-vivo)'; });
+  el.addEventListener('mouseleave', () => { follower.style.width = '36px'; follower.style.height = '36px'; follower.style.borderColor = 'var(--verde-fresh)'; });
+});
+
+// NAV SCROLL
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// MOBILE MENU
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+function closeMobile() {
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+
+// REVEAL ON SCROLL
+const reveals = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+reveals.forEach(el => obs.observe(el));
+
+// PRODUCTS DATA
+const products = [
+  { id: 1, cat: 'jugos', emoji: '🍊', tag: 'Jugo natural', name: 'Naranja Premium', desc: 'Naranjas Valencia de Antioquia, exprimidas al momento. 500ml de vitamina C pura.', price: '8.500', color: '#fff4e0' },
+  { id: 2, cat: 'jugos', emoji: '🥭', tag: 'Jugo natural', name: 'Mango Tropical', desc: 'Mangos Tommy del Caribe colombiano. Dulzura natural, sin azúcar añadida.', price: '9.000', color: '#fff0e0' },
+  { id: 3, cat: 'jugos', emoji: '🫐', tag: 'Jugo natural', name: 'Mora Antioxidante', desc: 'Mora de Castilla de las alturas. Rica en antioxidantes y sabor incomparable.', price: '9.500', color: '#f0eaff' },
+  { id: 4, cat: 'picadas', emoji: '🍓', tag: 'Picada de fruta', name: 'Picada Tropical', desc: 'Mezcla de mango, piña, maracuyá y papaya. 400g de paraíso tropical.', price: '12.000', color: '#fff0e8' },
+  { id: 5, cat: 'picadas', emoji: '🍇', tag: 'Picada de fruta', name: 'Picada Antioxidante', desc: 'Fresas, mora, uvas y arándanos. Superfrutos para tu bienestar diario.', price: '14.000', color: '#f5e8f5' },
+  { id: 6, cat: 'picadas', emoji: '🥝', tag: 'Picada de fruta', name: 'Picada Verde', desc: 'Kiwi, uvas verdes, melón y pepino. Frescura y luz en cada mordida.', price: '13.000', color: '#e8f5e8' },
+  { id: 7, cat: 'combos', emoji: '🎁', tag: 'Combo especial', name: 'Combo Familiar', desc: '4 jugos + 2 picadas a elección. Nutrición completa para toda la semana.', price: '65.000', color: '#fff8e0' },
+  { id: 8, cat: 'institucional', emoji: '🏢', tag: 'Institucional', name: 'Plan Empresa', desc: 'Surtido mensual para oficinas y hoteles. Descuentos desde 20 referencias.', price: 'Cotizar', color: '#e8f0ff' },
+];
+
+function renderProducts(filter = 'todos') {
+  const grid = document.getElementById('productsGrid');
+  const filtered = filter === 'todos' ? products : products.filter(p => p.cat === filter);
+  grid.innerHTML = filtered.map(p => `
+    <div class="product-card" style="--img-bg: ${p.color}">
+      <div class="product-img" style="background: ${p.color};">
+        <span>${p.emoji}</span>
+      </div>
+      <div class="product-body">
+        <div class="product-tag">${p.tag}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-desc">${p.desc}</div>
+        <div class="product-footer">
+          <div class="product-price">
+            ${p.price === 'Cotizar' ? '<span style="font-size:1rem;color:rgba(253,246,236,0.7)">A</span> Cotizar' : `<span class="currency">COP </span>${p.price}`}
+          </div>
+          <button class="add-btn" onclick="addToCart('${p.name}')" title="Agregar">+</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterProducts(cat, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(cat);
+}
+
+renderProducts();
+
+// TESTIMONIALS
+const testimonials = [
+  { emoji: '👩', name: 'Valentina Ríos', role: 'Mamá de 2 hijos · Medellín', text: 'Increíble calidad. Mis hijos ahora piden la picada de fruta en lugar de dulces. Es el mejor cambio que hemos hecho en familia.' },
+  { emoji: '👨‍💼', name: 'Carlos Mendoza', role: 'Gerente de hotel · Cartagena', text: 'Llevamos 2 años con el plan institucional. La puntualidad y frescura son impecables. Nuestros huéspedes siempre preguntan de dónde viene la fruta.' },
+  { emoji: '🧑‍🍳', name: 'Ana Sofía Castro', role: 'Chef · Bogotá', text: 'Como chef, la calidad de la fruta lo cambia todo. Naturo me da consistencia, sabor y la confianza de saber exactamente de dónde viene cada ingrediente.' },
+  { emoji: '👩‍🏋️', name: 'Mariana Gómez', role: 'Nutricionista · Cali', text: 'Recomiendo Naturo a todos mis pacientes. La diferencia entre fruta recién cosechada y la que lleva semanas en bodega es brutal en términos nutricionales.' },
+  { emoji: '👨', name: 'David Herrera', role: 'Deportista · Manizales', text: 'El plan semanal de jugos es parte de mi rutina de entrenamiento. Energía natural, sin azúcares añadidos, sabor increíble. No cambio esto por nada.' },
+];
+
+document.getElementById('testiTrack').innerHTML = testimonials.map(t => `
+  <div class="testi-card">
+    <div class="testi-stars">★★★★★</div>
+    <p class="testi-quote">"${t.text}"</p>
+    <div class="testi-author">
+      <div class="testi-avatar">${t.emoji}</div>
+      <div>
+        <div class="testi-name">${t.name}</div>
+        <div class="testi-role">${t.role}</div>
+      </div>
+    </div>
+  </div>
+`).join('');
+
+// CART
+let cartCount = 0;
+function addToCart(name) {
+  cartCount++;
+  const btn = event.target;
+  btn.style.transform = 'scale(1.3)';
+  btn.style.background = 'var(--verde-fresh)';
+  btn.textContent = '✓';
+  setTimeout(() => {
+    btn.style.transform = '';
+    btn.style.background = 'var(--naranja-vivo)';
+    btn.textContent = '+';
+  }, 1200);
+}
+
+// SUBSCRIBE
+function handleSubscribe() {
+  const input = document.querySelector('.cta-input');
+  const btn = document.querySelector('.cta-submit');
+  if (!input.value || !input.value.includes('@')) {
+    input.style.borderColor = '#e24b4a';
+    setTimeout(() => input.style.borderColor = '', 2000);
+    return;
+  }
+  btn.textContent = '🎉 ¡Bienvenido/a!';
+  btn.style.background = 'var(--verde-fresh)';
+  input.value = '';
+  setTimeout(() => {
+    btn.textContent = 'Quiero mi descuento →';
+    btn.style.background = '';
+  }, 3000);
+}
+
+// SMOOTH ANCHOR
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+</script>
+</body>
+</html>
